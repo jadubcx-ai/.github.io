@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ছবিঘাট মুভি সাইট</title>
+<meta name="claude:search" content="A Bangla movie website called ছবিঘাট (Chobighat): a movie catalogue with a featured slider, search, filters by language, genre and year, a page per film, star ratings and a saved watchlist. Dark plum look with rickshaw-art pink, turquoise and yellow, and an illustrated riverside open-air cinema. Similar to a film portal or streaming catalogue.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Galada&family=Hind+Siliguri:wght@400;600&display=swap">
+<style>
+/* ===== সাইটের রং: এখানে বদলালেই পুরো সাইটে বদলাবে ===== */
+:root{color-scheme:dark;
+  --bg:#26071a;      /* মূল ব্যাকগ্রাউন্ড */
+  --bg2:#3a0d29;     /* হালকা অংশ */
+  --ink:#fff1f5;     /* লেখা */
+  --soft:#dcb5c7;    /* হালকা লেখা */
+  --pink:#ff3f81;    /* প্রধান বাটন */
+  --teal:#22c3b0;    /* ফ্রি মুভির চিহ্ন */
+  --sun:#ffd447;     /* তারা */
+  --line:#6a2a4e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri','Noto Sans Bengali',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;font-weight:800;line-height:1.15;margin:0}
+h2{font-size:clamp(25px,4vw,34px)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.band{padding:clamp(28px,4.5vw,56px) max(16px,calc((100vw - 1240px)/2))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border:0;border-radius:8px;background:var(--pink);color:#26071a;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--soft)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:8px max(16px,calc((100vw - 1240px)/2));border-bottom:1px solid var(--line)}
+.logo{font:30px/1.3 Galada,'Baloo Da 2',cursive;text-decoration:none;color:var(--sun)}
+nav{display:flex;gap:2px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--pink);font-weight:600}
+header form{margin-left:auto;display:flex;flex:0 1 330px}
+header input{width:100%;height:44px;border:0;border-radius:8px;background:var(--bg2);padding:0 14px;font-size:16px}
+input::placeholder{color:var(--soft);opacity:1}
+@media(max-width:760px){header form{order:3;flex:1 0 100%;margin:0 0 4px}nav{margin-left:auto}nav a{padding:0 8px}nav .far{display:none}.logo{font-size:26px}}
+</style>
+<header>
+  <a class="logo" href="#home" data-site="name">ছবিঘাট</a>
+  <nav aria-label="প্রধান মেনু"><a href="#home">হোম</a><a href="#movies">সব মুভি</a><a href="#list">আমার তালিকা</a><a class="far" href="#about">আমাদের কথা</a></nav>
+  <form id="sform" role="search"><input id="q" type="search" placeholder="মুভি বা পরিচালকের নাম" aria-label="মুভি খুঁজুন" autocomplete="off"></form>
+</header>
+
+<main id="top" tabindex="-1" style="outline:0">
+<div id="v-home">
+<style>
+.hero{position:relative;overflow:hidden;padding:26px 16px clamp(96px,15vw,170px);background:#7a1450}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:relative;text-align:center;font-size:clamp(32px,5.4vw,50px);margin-bottom:16px}
+.screen{position:relative;max-width:860px;margin:auto;border:solid #d79a4a;border-width:7px 9px;border-radius:4px;box-shadow:0 0 70px #ffb3cf66;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:16/9;overflow:hidden;display:flex;align-items:flex-end}
+.slide svg{position:absolute;left:0;top:-18%;width:100%;height:118%}
+.slide>div{position:relative;width:100%;padding:70px clamp(16px,4vw,34px) 20px;background:linear-gradient(transparent,#16030ee8 62%)}
+.slide h2{font-size:clamp(27px,5vw,44px)}.slide p{margin:4px 0 12px;max-width:52ch}
+@media(max-width:600px){.slide{aspect-ratio:1/1.08}}
+.ctl{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.ctl button{width:46px;height:46px;border:0;border-radius:50%;background:#26071a;font-size:22px;line-height:1;cursor:pointer}
+.ctl span{min-width:58px;text-align:center;font-weight:600}
+</style>
+<section class="hero" aria-label="বাছাই করা মুভি">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b0b3a"/><stop offset=".62" stop-color="#d02c6c"/><stop offset="1" stop-color="#ff8a6b"/></linearGradient>
+    <linearGradient id="hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0647c"/><stop offset="1" stop-color="#5a1249"/></linearGradient></defs>
+    <path fill="url(#hs)" d="M0 0h1200v560H0z"/>
+    <circle cx="1030" cy="150" r="54" fill="#ffd9b8"/>
+    <g fill="#ffe3ec"><circle cx="90" cy="70" r="2.5"/><circle cx="210" cy="160" r="2"/><circle cx="330" cy="50" r="2.5"/><circle cx="700" cy="40" r="2"/><circle cx="860" cy="100" r="2.5"/><circle cx="1130" cy="60" r="2"/><circle cx="60" cy="260" r="2"/></g>
+    <path fill="#a32160" d="M0 520q90-60 180-34 80-60 190-10 120-50 230 6 130-60 250-8 110-50 350 0v90H0z"/>
+    <path fill="url(#hr)" d="M0 548h1200v252H0z"/>
+    <g stroke="#ffc0b5" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M930 580h190M970 604h110M60 590h120M20 628h70M1000 640h150"/></g>
+    <g fill="#26071a"><path d="M20 604q90 46 200 0-18 50-100 50T20 604z"/><path d="M78 612q42-62 88 0z" fill="#ffd447"/><path d="M98 612q4-34 23-46M145 612q-4-34-23-46" stroke="#b9791c" stroke-width="3" fill="none"/>
+    <path d="M985 660q90 44 196-2-20 48-98 48t-98-46z"/><path d="M1040 668q42-58 84 0z" fill="#22c3b0"/></g>
+    <path fill="#4a0f37" d="M0 706h1200v94H0z"/><path fill="#6b1b4e" d="M0 700h1200v12H0zM0 738h1200v10H0z"/>
+    <g fill="#1b0412" id="crowd"></g>
+  </svg>
+  <h1>আজ ঘাটে যা চলছে</h1>
+  <div class="screen"><div class="slides" id="slides" tabindex="0" aria-label="মুভির স্লাইড"></div></div>
+  <div class="ctl"><button id="prev" aria-label="আগের মুভি">‹</button><span id="pos"></span><button id="next" aria-label="পরের মুভি">›</button></div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.head a{flex:none;min-height:44px;display:flex;align-items:end}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,22vw,216px);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;scrollbar-color:var(--line) transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:22px 14px}
+@media(min-width:800px){.grid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}}
+.card{position:relative;scroll-snap-align:start}
+.card>a{display:block;text-decoration:none}
+.art{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;display:flex;align-items:flex-end;background:var(--bg2)}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card>a:hover svg{transform:scale(1.05)}
+.art h3{position:relative;width:100%;padding:60px 12px 12px;font-size:21px;background:linear-gradient(transparent,#16030ed9 70%)}
+.free{position:absolute;top:0;left:12px;background:var(--teal);color:#062a26;font-weight:600;font-size:14px;padding:3px 10px;border-radius:0 0 6px 6px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin:7px 0 0;font-size:14px;color:var(--soft)}
+.meta b{color:var(--sun);flex:none}
+.save{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:#26071ad9;cursor:pointer;display:grid;place-items:center}
+.save svg{width:20px;fill:none;stroke:#fff1f5;stroke-width:2}.save[aria-pressed=true] svg{fill:var(--pink);stroke:var(--pink)}
+.note{color:var(--soft);font-size:14px;margin:0 0 14px}
+</style>
+<section class="band"><div class="head"><h2>নতুন এসেছে</h2><a href="#movies">সব দেখুন</a></div>
+<p class="note">নমুনা: “ফ্রি” চিহ্ন ছাড়া মুভিগুলো কাল্পনিক। এগুলোর জায়গায় আপনার আসল তালিকা বসবে।</p><div class="row" id="r-new"></div></section>
+
+<style>
+.teal{background:#0c5f5a}.teal .note{color:#c4efe9}
+.genres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.genres button{display:flex;justify-content:space-between;align-items:center;min-height:62px;padding:8px 16px;border:0;border-radius:6px;background:var(--bg2);cursor:pointer;font-weight:600;font-size:18px;text-align:left}
+.genres button:hover{background:var(--line)}.genres span{color:var(--sun)}
+.top{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:4px 32px}
+.top a{display:grid;grid-template-columns:38px 60px 1fr auto;gap:14px;align-items:center;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.top i{font:800 34px/1 'Baloo Da 2';color:var(--pink)}.top svg,.top img{width:60px;height:78px;border-radius:4px;display:block;object-fit:cover}
+.top small{display:block;font-size:14px;color:var(--soft)}.top strong{font-size:18px}.top b{color:var(--sun)}
+</style>
+<section class="band teal"><div class="head"><h2>বৈধভাবে ফ্রি দেখুন</h2></div>
+<p class="note">এগুলো আসল মুভি: Blender-এর ওপেন মুভি আর পুরোনো ক্লাসিক।</p><div class="row" id="r-free"></div></section>
+<section class="band"><div class="head"><h2>ধরন দিয়ে খুঁজুন</h2></div><div class="genres" id="genres"></div></section>
+<section class="band" style="padding-top:0"><div class="head"><h2>সবচেয়ে বেশি রেটিং</h2></div><p class="note">রেটিংগুলো নমুনা।</p><ol class="top" id="toplist"></ol></section>
+</div>
+
+<style>
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:18px 0}
+.filters label{font-size:14px;color:var(--soft)}
+.filters select{display:block;width:100%;height:46px;border:0;border-radius:8px;background:var(--bg2);color:var(--ink);padding:0 10px;font-size:16px;margin-top:2px}
+.filters .ck{display:flex;align-items:center;gap:8px;min-height:46px;color:var(--ink);font-size:16px;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--teal)}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;min-height:44px}
+.link{border:0;background:none;text-decoration:underline;min-height:44px;cursor:pointer;padding:0}
+.empty{background:var(--bg2);border-radius:8px;padding:40px 20px;text-align:center}
+</style>
+<section id="v-movies" class="band" hidden>
+  <h1 style="font-size:clamp(32px,5vw,44px)">সব মুভি</h1>
+  <div class="filters">
+    <label>ভাষা<select id="f-lang"></select></label><label>ধরন<select id="f-genre"></select></label>
+    <label>সাল<select id="f-year"></select></label>
+    <label>সাজান<select id="f-sort"><option value="new">নতুন আগে</option><option value="old">পুরোনো আগে</option><option value="rate">রেটিং বেশি আগে</option><option value="name">নামের ক্রমে</option></select></label>
+    <label class="ck"><input type="checkbox" id="f-free">শুধু ফ্রি</label>
+  </div>
+  <div class="bar"><span id="count" role="status"></span><button class="link" id="reset">ফিল্টার মুছুন</button></div>
+  <div class="grid" id="all"></div>
+</section>
+
+<section id="v-list" class="band" hidden>
+  <h1 style="font-size:clamp(32px,5vw,44px)">আমার তালিকা</h1>
+  <p class="note" style="margin-top:8px">তালিকাটা শুধু এই ব্রাউজারে থাকে।</p>
+  <div class="grid" id="mine"></div>
+</section>
+
+<style>
+.film{position:relative;overflow:hidden}
+.film>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.38}
+.film>.in{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:linear-gradient(90deg,#26071af2,#26071a99)}
+.film h1{font-size:clamp(34px,6vw,52px)}
+.film dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:16px 0}.film dt{color:var(--soft)}.film dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.stars{display:flex;align-items:center;flex-wrap:wrap}
+.stars button{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--line);cursor:pointer;padding:0;-webkit-text-stroke:1px var(--soft)}
+.stars button.on{color:var(--sun)}
+video{width:100%;border-radius:8px;background:#000}
+@media(max-width:640px){.film>.in{grid-template-columns:1fr}.film .art{max-width:210px}}
+</style>
+<div id="v-film" hidden><section class="film" id="film"></section><section class="band"><h2 style="margin-bottom:16px">একই রকম আরও মুভি</h2><div class="row" id="same"></div></section></div>
+
+<section id="v-about" class="band" hidden>
+  <style>.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;margin-top:20px}.cols p{max-width:62ch}</style>
+  <h1 style="font-size:clamp(32px,5vw,44px)">আমাদের কথা</h1>
+  <div class="cols">
+    <div><h2>এই সাইটে কী আছে</h2><p>মুভির কাহিনি, ধরন, ভাষা আর কোথায় বৈধভাবে দেখা যায়, সব এক জায়গায়। পছন্দের মুভি তালিকায় রাখুন, নিজের রেটিং দিন।</p></div>
+    <div><h2>কপিরাইট নীতি</h2><p>আমরা অনুমতি ছাড়া কোনো মুভির ডাউনলোড বা স্ট্রিমিং লিঙ্ক দিই না। ফ্রি চিহ্ন দেওয়া মুভিগুলো ওপেন লাইসেন্সের বা পাবলিক ডোমেইনের। পাবলিক ডোমেইনের নিয়ম দেশভেদে আলাদা হতে পারে।</p></div>
+    <div><h2>যোগাযোগ</h2><p id="contact"></p></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#7a1450;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;justify-content:space-between}
+footer p{margin:0}footer div{display:flex;flex-wrap:wrap;gap:0 20px}footer div a{min-height:44px;display:flex;align-items:center}
+</style>
+<footer class="band"><p><span class="logo" data-site="name">ছবিঘাট</span><br><span data-site="about">সিনেমা খোঁজার ঠিকানা</span></p>
+<div><a href="#movies">সব মুভি</a><a href="#list">আমার তালিকা</a><a href="#about">কপিরাইট ও যোগাযোগ</a></div></footer>
+
+<script>
+/* =====================================================================
+   ১) সাইটের তথ্য: নাম, পরিচয়, ইমেইল এখানে বদলান
+   ===================================================================== */
+const SITE = {
+  name:  'ছবিঘাট',
+  about: 'সিনেমা খোঁজার ঠিকানা',
+  email: '',                       // যেমন 'hello@example.com'
+  slider: ['nodir-name-chithi','sintel','rickshaw-raja','orbit-of-dust','the-general']   // হোমের স্লাইডারে যেগুলো থাকবে (id)
+};
+/* =====================================================================
+   ২) মুভির তালিকা: নতুন মুভি যোগ করতে একটা লাইন কপি করে বদলান
+   id     : ইংরেজি ছোট হাতের অক্ষর আর হাইফেন, প্রতিটার আলাদা
+   scene  : আঁকা পোস্টার (boat train rain house field rickshaw city desert sea space hill forest)
+   poster : নিজের ছবি দিতে চাইলে ছবির ঠিকানা (থাকলে আঁকা পোস্টারের বদলে দেখাবে)
+   watch  : কোথায় বৈধভাবে দেখা যায় তার লিঙ্ক   |  trailer: ট্রেলারের লিঙ্ক
+   video  : নিজের বা অনুমতি আছে এমন ভিডিও ফাইলের ঠিকানা (থাকলে প্লেয়ার আসবে)
+   free   : true হলে "ফ্রি" চিহ্ন
+   ===================================================================== */
+const BL='https://studio.blender.org/films/', AR='https://archive.org/search?query=';
+const MOVIES = [
+ {id:'nodir-name-chithi',t:'নদীর নামে চিঠি',en:'Nodir Name Chithi',y:2026,lang:'বাংলা',g:['ড্রামা','রোমান্স'],min:128,dir:'নমুনা পরিচালক',r:8.7,scene:'boat',hue:335,d:'ভাঙনে গ্রাম হারানো এক মাঝি প্রতি পূর্ণিমায় নদীতে একটা করে চিঠি ভাসায়। একদিন ভাটির এক শহর থেকে উত্তর আসে।'},
+ {id:'orbit-of-dust',t:'Orbit of Dust',en:'Orbit of Dust',y:2026,lang:'ইংরেজি',g:['সাই-ফাই'],min:117,dir:'নমুনা পরিচালক',r:8.1,scene:'space',hue:265,d:'পরিত্যক্ত মহাকাশ স্টেশনের শেষ প্রকৌশলী বুঝতে পারে, স্টেশনটা নিজে থেকেই কক্ষপথ বদলাচ্ছে।'},
+ {id:'bagher-poth',t:'বাঘের পথ',en:'Bagher Poth',y:2026,lang:'বাংলা',g:['অ্যাকশন','অ্যাডভেঞ্চার'],min:134,dir:'নমুনা পরিচালক',r:7.9,scene:'forest',hue:160,d:'সুন্দরবনে চোরাশিকারিদের পিছু নিয়ে এক বনরক্ষী এমন এক খালে ঢুকে পড়ে, যা কোনো মানচিত্রে নেই।'},
+ {id:'rickshaw-raja',t:'রিকশা রাজা',en:'Rickshaw Raja',y:2025,lang:'বাংলা',g:['কমেডি','পরিবার'],min:121,dir:'নমুনা পরিচালক',r:8.4,scene:'rickshaw',hue:20,d:'লটারিতে ভুল করে একটা রাজবাড়ি জিতে যায় পুরান ঢাকার এক রিকশাচালক। ঝামেলা হলো, রাজা এখনও সেখানেই থাকেন।'},
+ {id:'lighthouse-nine',t:'Lighthouse Nine',en:'Lighthouse Nine',y:2025,lang:'ইংরেজি',g:['থ্রিলার','হরর'],min:109,dir:'নমুনা পরিচালক',r:7.6,scene:'sea',hue:195,d:'নয় নম্বর বাতিঘরের আলো প্রতি রাতে তিন মিনিট নিভে থাকে। নতুন রক্ষক কারণটা খুঁজতে শুরু করে।'},
+ {id:'shesh-train',t:'শেষ ট্রেন রাত এগারোটায়',en:'Shesh Train Raat Egarotay',y:2024,lang:'বাংলা',g:['থ্রিলার'],min:112,dir:'নমুনা পরিচালক',r:8.5,scene:'train',hue:250,d:'রাতের ট্রেনের একটা কামরায় সাতজন যাত্রী। পরের স্টেশনে পৌঁছে দেখা যায় ছয়জন, আর কেউ নামেনি।'},
+ {id:'neela-shehar',t:'নীলা শেহের',en:'Neela Shehar',y:2024,lang:'হিন্দি',g:['রোমান্স','ড্রামা'],min:139,dir:'নমুনা পরিচালক',r:7.4,scene:'city',hue:215,d:'একই ফ্ল্যাট দুজনকে ভাড়া দেওয়া হয়েছে, একজন থাকে দিনে, একজন রাতে। দেয়ালের চিরকুটেই তাদের পরিচয়।'},
+ {id:'tin-nombor-goli',t:'তিন নম্বর গলি',en:'Tin Nombor Goli',y:2023,lang:'বাংলা',g:['থ্রিলার','ড্রামা'],min:118,dir:'নমুনা পরিচালক',r:8.0,scene:'rain',hue:285,d:'টানা বৃষ্টির রাতে হারিয়ে যাওয়া একটা ছাতার মালিক খুঁজতে গিয়ে খুলে যায় পুরো গলির পুরোনো রহস্য।'},
+ {id:'ret-ka-raasta',t:'রেত কা রাস্তা',en:'Ret Ka Raasta',y:2023,lang:'হিন্দি',g:['অ্যাডভেঞ্চার'],min:126,dir:'নমুনা পরিচালক',r:7.2,scene:'desert',hue:28,d:'বাবার পুরোনো কম্পাস নিয়ে দুই ভাইবোন মরুভূমি পার হতে বের হয়। কম্পাসটা কখনো উত্তর দেখায় না।'},
+ {id:'jomidarbarir-bati',t:'জমিদারবাড়ির বাতি',en:'Jomidarbarir Bati',y:2022,lang:'বাংলা',g:['হরর'],min:104,dir:'নমুনা পরিচালক',r:7.8,scene:'house',hue:310,d:'একশো বছর ধরে বন্ধ বাড়ির দোতলায় রোজ সন্ধ্যায় একটা বাতি জ্বলে ওঠে। এবার বাড়িটা কিনেছে একটা পরিবার।'},
+ {id:'ghuri-din',t:'ঘুড়ি দিন',en:'Ghuri Din',y:2021,lang:'বাংলা',g:['পরিবার','কমেডি'],min:98,dir:'নমুনা পরিচালক',r:8.2,scene:'field',hue:45,d:'গ্রামের ঘুড়ি প্রতিযোগিতা জিততে দাদু আর নাতনি মিলে বানায় ইতিহাসের সবচেয়ে অদ্ভুত ঘুড়ি।'},
+ {id:'cha-baganer-bhor',t:'চা বাগানের ভোর',en:'Cha Baganer Bhor',y:2020,lang:'বাংলা',g:['রোমান্স'],min:115,dir:'নমুনা পরিচালক',r:7.5,scene:'hill',hue:140,d:'সিলেটের এক চা বাগানে পুরোনো রেডিও সারাতে এসে এক তরুণ শুনতে পায় ত্রিশ বছর আগের সম্প্রচার।'},
+ {id:'sprite-fright',t:'Sprite Fright',en:'Sprite Fright',y:2021,lang:'ইংরেজি',g:['অ্যানিমেশন','কমেডি','হরর'],min:10,dir:'Matthew Luhn, Hjalti Hjálmarsson',free:true,watch:BL,scene:'forest',hue:95,d:'একদল কিশোর জঙ্গলে বেড়াতে গিয়ে ছোট ছোট বনবাসী প্রাণীর মুখোমুখি হয়, যারা দেখতে যতটা মিষ্টি ততটা শান্ত নয়।'},
+ {id:'spring',t:'Spring',en:'Spring',y:2019,lang:'সংলাপহীন',g:['অ্যানিমেশন','অ্যাডভেঞ্চার'],min:8,dir:'Andy Goralczyk',free:true,watch:BL,scene:'hill',hue:80,d:'এক রাখাল মেয়ে আর তার কুকুর পাহাড়ের প্রাচীন আত্মাদের মুখোমুখি হয়, যাতে শীতের পর আবার বসন্ত আসে।'},
+ {id:'cosmos-laundromat',t:'Cosmos Laundromat',en:'Cosmos Laundromat',y:2015,lang:'ইংরেজি',g:['অ্যানিমেশন','সাই-ফাই'],min:12,dir:'Mathieu Auvray',free:true,watch:BL,scene:'sea',hue:175,d:'নির্জন দ্বীপের এক বিষণ্ন ভেড়ার সামনে হাজির হয় এক অদ্ভুত সেলসম্যান, হাতে অনেকগুলো জীবনের প্রস্তাব।'},
+ {id:'tears-of-steel',t:'Tears of Steel',en:'Tears of Steel',y:2012,lang:'ইংরেজি',g:['সাই-ফাই','অ্যাকশন'],min:12,dir:'Ian Hubert',free:true,watch:BL,scene:'city',hue:200,d:'ভবিষ্যতের আমস্টারডামে একদল যোদ্ধা আর বিজ্ঞানী রোবটের হাত থেকে পৃথিবী বাঁচাতে অতীতের একটা মুহূর্ত ফিরিয়ে আনে।'},
+ {id:'sintel',t:'Sintel',en:'Sintel',y:2010,lang:'ইংরেজি',g:['অ্যানিমেশন','অ্যাডভেঞ্চার'],min:15,dir:'Colin Levy',free:true,watch:BL,scene:'desert',hue:350,d:'হারিয়ে যাওয়া ছোট্ট ড্রাগন বন্ধুকে খুঁজতে একা এক মেয়ের দীর্ঘ আর কঠিন যাত্রা।'},
+ {id:'big-buck-bunny',t:'Big Buck Bunny',en:'Big Buck Bunny',y:2008,lang:'সংলাপহীন',g:['অ্যানিমেশন','কমেডি','পরিবার'],min:10,dir:'Sacha Goedegebure',free:true,watch:BL,scene:'field',hue:100,d:'শান্ত স্বভাবের এক বিশাল খরগোশকে তিন দুষ্টু প্রাণী জ্বালাতে থাকে, শেষে সে মজার প্রতিশোধের ফন্দি আঁটে।'},
+ {id:'elephants-dream',t:'Elephants Dream',en:'Elephants Dream',y:2006,lang:'ইংরেজি',g:['অ্যানিমেশন','সাই-ফাই'],min:11,dir:'Bassam Kurdali',free:true,watch:BL,scene:'space',hue:300,d:'বিশাল এক যন্ত্রের ভেতর দুজন মানুষ হাঁটে, কিন্তু দুজনে যন্ত্রটাকে দেখে একেবারে আলাদাভাবে।'},
+ {id:'night-of-the-living-dead',t:'Night of the Living Dead',en:'Night of the Living Dead',y:1968,lang:'ইংরেজি',g:['হরর'],min:96,dir:'George A. Romero',free:true,watch:AR+'Night+of+the+Living+Dead+1968',scene:'house',hue:220,d:'মৃতেরা জেগে উঠেছে। একটা খামারবাড়িতে আটকে পড়া কয়েকজন অচেনা মানুষকে রাতটা পার করতে হবে।'},
+ {id:'the-general',t:'The General',en:'The General',y:1926,lang:'নির্বাক',g:['কমেডি','অ্যাকশন'],min:75,dir:'Buster Keaton, Clyde Bruckman',free:true,watch:AR+'The+General+1926+Buster+Keaton',scene:'train',hue:15,d:'চুরি যাওয়া প্রিয় রেলইঞ্জিন ফিরিয়ে আনতে এক চালক একাই শত্রু এলাকায় ঢুকে পড়ে।'},
+ {id:'nosferatu',t:'Nosferatu',en:'Nosferatu',y:1922,lang:'নির্বাক',g:['হরর'],min:94,dir:'F. W. Murnau',free:true,watch:AR+'Nosferatu+1922',scene:'house',hue:265,d:'দূর পাহাড়ের এক কাউন্টের দুর্গে কাজে গিয়ে এক তরুণ বুঝতে পারে, তার গৃহকর্তা মানুষ নন।'},
+ {id:'a-trip-to-the-moon',t:'A Trip to the Moon',en:'A Trip to the Moon',y:1902,lang:'নির্বাক',g:['সাই-ফাই','অ্যাডভেঞ্চার'],min:14,dir:'Georges Méliès',free:true,watch:AR+'A+Trip+to+the+Moon+1902',scene:'space',hue:190,d:'একদল জ্যোতির্বিদ কামানের গোলায় চড়ে চাঁদে পাড়ি দেয় এবং সেখানকার বাসিন্দাদের হাতে ধরা পড়ে।'}
+];
+
+/* ===== এর নিচে সাইটের কাজের কোড ===== */
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^(https?:|data:image|blob:|[\w./-]+$)/i.test(u||'')?esc(u):'';
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const saved=new Set(get('cg-list',[])), mine=get('cg-stars',{});
+const by=id=>MOVIES.find(m=>m.id===id);
+
+/* আঁকা পোস্টার */
+let uid=0;
+function draw(m,W=300){
+  const H=450,c=W/2,u='g'+(++uid),h=m.hue,k=(s,l,dh=0)=>`hsl(${(h+dh+360)%360} ${s}% ${l}%)`;
+  const dk=k(50,9),md=k(48,22),fr=k(45,36),lit='#ffd98a';
+  const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const rnd=i=>{const x=Math.sin((i+1)*127.1+h)*43758.5;return x-Math.floor(x)};
+  const hills=(y,a,f)=>`<path fill="${f}" d="M0 ${y}Q${W*.15} ${y-a} ${W*.32} ${y-a*.3}T${W*.62} ${y-a*.5}T${W} ${y-a*.6}V${H}H0z"/>`;
+  const stars=n=>`<g fill="#fff">${rep(n,i=>`<circle cx="${rnd(i)*W|0}" cy="${rnd(i+50)*230|0}" r="${1+rnd(i+9)}"/>`)}</g>`;
+  const orb=(x,y,r,f='#ffe9c4')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${dk}"><path d="M-3 0Q4-60-2-118h6Q12-60 7 0z"/>${[-160,-125,-90,-55,-20,10,170].map(a=>`<path transform="translate(1 -118) rotate(${a})" d="M0 0q28-14 56 6-30-2-56-6z"/>`).join('')}</g>`;
+  const S={
+    boat:()=>orb(c+50,150,46)+hills(262,34,fr)+`<path fill="${md}" d="M0 258h${W}v192H0z"/><g stroke="#ffe9c4" stroke-width="4" stroke-linecap="round" opacity=".6">${rep(6,i=>`<path d="M${c+50-44+i*5} ${276+i*15}h${88-i*10}"/>`)}</g><path fill="${dk}" d="M${c-105} 296q100 52 215-10-24 62-108 62T${c-105} 296z"/><path fill="hsl(${(h+50)%360} 75% 55%)" d="M${c-48} 314q45-72 98-2z"/><path d="M${c-22} 314q4-34 18-41M${c+24} 312q-4-32-18-39" stroke="${dk}" stroke-width="3" fill="none"/><g fill="${dk}"><circle cx="${c+76}" cy="238" r="9"/><path d="M${c+66} 300l3-46q8-8 15 0l4 40z"/><path d="M${c+50} 214l5-2 50 128-5 2z"/></g>`,
+    train:()=>stars(26)+orb(c-60,110,30)+hills(270,60,fr)+hills(320,30,md)+`<path fill="${dk}" d="M0 316h${W}v14H0z"/>${rep(Math.ceil(W/60)+1,i=>`<path fill="${dk}" d="M${i*60-8} 330h12v120h-12zM${i*60+4} 330q24 0 44 44V330z"/>`)}<g fill="${dk}"><path d="M${c-150} 262h86v54h-86zM${c-58} 262h86v54h-86zM${c+34} 250h40v66h-40zM${c+74} 272h50q12 20 12 44H${c+74}zM${c+100} 250h12v24h-12z"/></g><g fill="${lit}">${rep(6,i=>`<path d="M${c-142+i*28+(i>2?8:0)} 274h18v18h-18z"/>`)}<path d="M${c+44} 262h20v18h-20z"/></g><path fill="${lit}" opacity=".35" d="M${c+134} 292l170-26v60z"/><g fill="#fff" opacity=".5"><circle cx="${c+100}" cy="232" r="13"/><circle cx="${c+76}" cy="212" r="18"/><circle cx="${c+42}" cy="194" r="24"/></g>`,
+    city:()=>stars(18)+orb(c+70,100,28)+rep(Math.ceil(W/44),i=>`<path fill="${fr}" d="M${i*44} ${190+rnd(i)*70|0}h40v300h-40z"/>`)+rep(Math.ceil(W/62)+1,i=>{const t=240+rnd(i+20)*90|0,x=i*62-14;return`<path fill="${i%2?md:dk}" d="M${x} ${t}h56v300h-56z"/>`+rep(12,j=>rnd(i*12+j)>.45?`<path fill="${lit}" d="M${x+9+j%3*15} ${t+14+(j/3|0)*24}h8v12h-8z"/>`:'')}),
+    rain:()=>rep(Math.ceil(W/75)+1,i=>`<path fill="${i%2?fr:md}" d="M${i*75-10} ${130+rnd(i)*90|0}h72v400h-72z"/>`)+`<path fill="${lit}" opacity=".25" d="M${c-70} 150l-60 250h130z"/><path fill="${dk}" d="M${c-73} 150h6v250h-6zM${c-84} 144h28v10h-28zM0 392h${W}v58H0z"/><g fill="${dk}"><path d="M${c+8} 268q17-14 34 0l10 78H${c-2}zM${c+8} 340h12v58H${c+8}zM${c+28} 340h12v58H${c+28}z"/><circle cx="${c+25}" cy="250" r="14"/></g><path d="M${c+44} 200v90" stroke="${dk}" stroke-width="4"/><path fill="#ff3f81" d="M${c-32} 226q8-56 76-58 68 4 76 58-14-12-26 0-13-12-26 0-12-12-25 0-12-12-25 0-13-12-25 0-12-12-25 0z"/><g stroke="#fff" stroke-width="1.6" opacity=".45">${rep(W/6|0,i=>{const x=rnd(i)*W|0,y=rnd(i+90)*430|0;return`<path d="M${x} ${y}l-7 24"/>`})}</g>`,
+    house:()=>stars(20)+orb(c+62,104,42)+hills(330,40,fr)+`<path fill="${dk}" d="M0 376q${c} -44 ${W} 0v80H0z"/><g fill="${md}"><path d="M${c-96} 236h192v136H${c-96}z"/><path d="M${c-106} 226h212v12H${c-106}zM${c-34} 226l34-34 34 34z"/></g><path fill="${dk}" d="M${c-106} 300h212v7H${c-106}z"/>${rep(5,i=>`<path fill="${i==3?lit:dk}" d="M${c-84+i*37} 290v-28q10-14 20 0v28z"/><path fill="${dk}" d="M${c-84+i*37} 372v-44q10-14 20 0v44z"/>`)}<g stroke="${dk}" fill="none" stroke-linecap="round"><path stroke-width="13" d="M${c-122} 400q12-90-6-160"/><path stroke-width="6" d="M${c-122} 300q-30-30-24-74M${c-124} 270q34-24 34-66M${c-128} 240q-12-30 4-60"/></g><g fill="${dk}"><path d="M${c+20} 120q9-9 15 0 6-9 15 0-9-2-15 6-6-8-15-6z"/><path d="M${c-20} 156q7-7 12 0 5-7 12 0-7-2-12 5-5-7-12-5z"/></g>`,
+    field:()=>orb(c-54,130,40,'#fff3c9')+hills(280,30,fr)+`<path fill="${k(55,42)}" d="M0 300q${c} -30 ${W} 6v150H0z"/>${rep(7,i=>`<path d="M${c} 292Q${c+(i-3)*30} 360 ${c+(i-3)*W*.24} 450" stroke="${md}" stroke-width="5" fill="none"/>`)}`+palm(c+92,316,1.05)+palm(c+122,322,.8)+`<path d="M${c-64} 364Q${c-30} 250 ${c+22} 128" stroke="#fff" stroke-width="1.6" fill="none"/><path fill="#ff3f81" d="M${c+30} 76l30 36-38 30-24-40z"/><path fill="#ffd447" d="M${c+30} 76l-8 66-24-40z"/><path d="M${c+22} 142q-14 14 0 26t-4 26" stroke="#ff3f81" stroke-width="4" fill="none"/><g fill="${dk}"><circle cx="${c-72}" cy="342" r="8"/><path d="M${c-82} 352h18l5 32H${c-86}zM${c-80} 382h6v22h-6zM${c-69} 382h6v22h-6zM${c-66} 354l8 10-3 4-9-8z"/></g>`,
+    rickshaw:()=>orb(c,170,104,'#ffd98a')+hills(330,24,fr)+`<path fill="${dk}" d="M0 372h${W}v78H0z"/><g fill="none" stroke="${dk}" stroke-width="6"><circle cx="${c-58}" cy="336" r="37"/><circle cx="${c+84}" cy="336" r="37"/><path d="M${c-58} 336l68-10 40-52 34 62M${c+10} 326l-4-56M${c+50} 274l12-18h14"/></g><g stroke="${dk}" stroke-width="2">${rep(6,i=>`<path d="M${c-58} 336m${-37*Math.cos(i*.52)} ${-37*Math.sin(i*.52)}l${74*Math.cos(i*.52)} ${74*Math.sin(i*.52)}M${c+84} 336m${-37*Math.cos(i*.52)} ${-37*Math.sin(i*.52)}l${74*Math.cos(i*.52)} ${74*Math.sin(i*.52)}"/>`)}</g><path fill="#ff3f81" d="M${c-104} 262h84l10 44h-94z"/><path fill="#1c9c8d" d="M${c-112} 262q-8-98 74-104 30 2 38 26-46 10-52 78z"/><path d="M${c-104} 230q30-52 92-58M${c-88} 262q14-56 72-72" stroke="#ffd447" stroke-width="4" fill="none"/><path fill="#ffd447" d="M${c-94} 278l12-10 12 10-12 10zM${c-62} 278l12-10 12 10-12 10z"/><g fill="${dk}"><circle cx="${c+30}" cy="196" r="13"/><path d="M${c-6} 268l18-52q14-10 24 2l30 34-6 7-30-22-6 30 16 46-9 4-22-44z"/></g>`,
+    desert:()=>orb(c+40,150,56,'#ffe2b0')+hills(290,70,fr)+`<path fill="${k(60,46)}" d="M0 340Q${W*.3} 250 ${W*.56} 316T${W} 300v150H0z"/><path fill="${md}" d="M0 340Q${W*.3} 250 ${W*.56} 316 ${W*.4} 340 ${W*.46} 450H0z"/><path fill="${dk}" d="M0 420q${c} -50 ${W} 6v30H0z"/><g fill="${dk}"><circle cx="${c-20}" cy="250" r="8"/><path d="M${c-30} 288l4-28q7-5 13 0l8 28zM${c-7} 262l30 16-2 3-30-12z"/><circle cx="${c-48}" cy="263" r="6"/><path d="M${c-55} 293l3-22q5-4 10 0l5 21z"/></g>`,
+    sea:()=>stars(16)+`<path fill="#ffe9c4" opacity=".4" d="M${c-20} 142L0 60v110zM${c-20} 142L${W} 80v120z"/><path fill="${dk}" d="M${c-120} 356q50-60 100-56t110 60z"/><path fill="#fff1f5" d="M${c-38} 312l8-150h20l8 150z"/><path fill="#ff3f81" d="M${c-36} 276l2-34h28l2 34zM${c-32} 208l2-32h20l2 32z"/><path fill="${dk}" d="M${c-36} 156h32v7h-32zM${c-32} 128l12-14 12 14z"/><path fill="${lit}" d="M${c-30} 128h20v28h-20z"/>${[340,372,408].map((y,j)=>`<path fill="${[fr,md,dk][j]}" d="M0 ${y}${rep(Math.ceil(W/50)+1,()=>'q12-16 25 0t25 0')}V450H0z"/>`).join('')}`,
+    space:()=>stars(60)+`<circle cx="${c+20}" cy="420" r="190" fill="${fr}"/><path fill="${md}" d="M${c-170} 420a190 190 0 0 0 380 0q-60-90-190-70T${c-170} 420z"/><circle cx="${c-60}" cy="320" r="20" fill="${md}"/><circle cx="${c+80}" cy="300" r="13" fill="${md}"/>${orb(c+86,86,32,k(70,70,60))}<path d="M${c+34} 100q54 22 106-30" stroke="#fff1f5" stroke-width="5" fill="none"/><g transform="translate(${c-20} 170) rotate(24)"><path fill="#ffd447" d="M-12 52l12 50 12-50z"/><path fill="#fff1f5" d="M-20 52q-10-76 20-112 30 36 20 112z"/><path fill="#d9b7c7" d="M4 52q14-60-4-112 30 36 20 112z"/><path fill="#ff3f81" d="M-20 20l-20 40 20-6zM20 20l20 40-20-6zM-13-36Q-6-52 0-60q6 8 13 24z"/><circle cy="-8" r="9" fill="${dk}"/></g>`,
+    hill:()=>orb(c-50,132,36,'#fff3c9')+`<path fill="${fr}" d="M0 300L${W*.22} 190l${W*.14} 60L${W*.62} 130 ${W} 290v160H0z"/><path fill="#fff1f5" d="M${W*.62} 130l${-W*.09} 42 ${W*.05} 8 ${W*.05}-10 ${W*.07} 14z"/>${[300,336,376,418].map((y,j)=>`<path fill="${k(50,40-j*8)}" d="M0 ${y}q${W*.25}-44 ${W*.5}-6t${W*.5}-10v200H0z"/><path d="M0 ${y+14}q${W*.25}-44 ${W*.5}-6t${W*.5}-10" stroke="${k(55,52-j*8)}" stroke-width="7" stroke-dasharray="1 13" stroke-linecap="round" fill="none"/>`).join('')}<g fill="${dk}"><path d="M${c+44} 304v-54h5v54z"/><path d="M${c+14} 262q32-46 66 0-32 12-66 0z"/><circle cx="${c-24}" cy="306" r="8"/><path d="M${c-36} 344l5-28q8-6 14 0l6 28z"/></g>`,
+    forest:()=>orb(c,170,60,'#fff3c9')+[fr,md].map((f,j)=>rep(Math.ceil(W/(44+j*20))+1,i=>{const x=i*(44+j*20)+rnd(i+j*30)*18|0;return`<path fill="${f}" d="M${x} 0h${9+j*8}l4 450h-${17+j*8}z"/>`})).join('')+`<path fill="${md}" d="M0 330q${c} -40 ${W} 0v120H0z"/><path fill="${k(60,60,20)}" d="M${c-30} 330q60 30 10 60t30 60h-90q-10-40 30-60t20-60z" opacity=".55"/><g fill="${dk}"><path d="M0 0h${W}v40q-20 34-44 8-24 40-52 6-30 36-60 0-30 40-62 4-26 32-50 0T0 60zM0 0h30l10 450H0zM${W} 0h-26l-14 450h40z"/>${rep(W/15|0,i=>`<path d="M${i*15} 450q-3-40 ${rnd(i)*16-8|0} -${46+rnd(i+7)*30|0} 6 40 8 76z"/>`)}</g><g fill="${lit}"><circle cx="${c-54}" cy="350" r="5"/><circle cx="${c-38}" cy="350" r="5"/></g>`
+  };
+  const art=(S[m.scene]||S.boat)();
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k(62,20,-25)}"/><stop offset=".7" stop-color="${k(68,56)}"/></linearGradient></defs><path fill="url(#${u})" d="M0 0h${W}v${H}H0z"/>${art}</svg>`;
+}
+const art=(m,W)=>m.poster&&!W?`<img src="${url(m.poster)}" alt="">`:draw(m,W);
+const mark='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
+const saveBtn=m=>`<button class="save" data-save="${esc(m.id)}" aria-pressed="${saved.has(m.id)}" aria-label="${esc(m.t)} তালিকায় রাখুন">${mark}</button>`;
+const card=m=>`<article class="card"><a href="#m-${esc(m.id)}"><div class="art">${art(m)}${m.free?'<span class="free">ফ্রি</span>':''}<h3>${esc(m.t)}</h3></div><p class="meta"><span>${bn(m.y)} · ${esc(m.g[0])} · ${esc(m.lang)}</span>${m.r?`<b>★ ${bn(m.r.toFixed(1))}</b>`:''}</p></a>${saveBtn(m)}</article>`;
+const empty=(t,b)=>`<div class="empty" style="grid-column:1/-1"><h2>${t}</h2><p>${b}</p><a class="btn" href="#movies" data-clear>সব মুভি দেখুন</a></div>`;
+
+/* হোম */
+document.querySelectorAll('[data-site]').forEach(e=>e.textContent=SITE[e.dataset.site]);
+$('contact').textContent=SITE.email?'ইমেইল: '+SITE.email:'যোগাযোগের ইমেইল এখনও যোগ করা হয়নি।';
+$('crowd').innerHTML=Array.from({length:22},(_,i)=>{const x=20+i*55+(i*37%17),y=742+(i*29%22);return`<circle cx="${x}" cy="${y}" r="15"/><path d="M${x-25} 800q0-46 25-46t25 46z"/>`}).join('');
+const sl=SITE.slider.map(by).filter(Boolean);
+$('slides').innerHTML=sl.map(m=>`<div class="slide">${draw(m,800)}<div><h2>${esc(m.t)}</h2><p>${esc(m.d)}</p><a class="btn" href="#m-${esc(m.id)}">বিস্তারিত দেখুন</a></div></div>`).join('');
+const S=$('slides'),cur=()=>Math.round(S.scrollLeft/(S.clientWidth||1));
+const pos=()=>$('pos').textContent=`${bn(cur()+1)} / ${bn(sl.length)}`;
+const go=d=>S.scrollTo({left:((cur()+d+sl.length)%sl.length)*S.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+S.addEventListener('scroll',pos,{passive:true});$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+S.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});pos();
+const newest=[...MOVIES].sort((a,b)=>b.y-a.y);
+function home(){
+  $('r-new').innerHTML=newest.slice(0,10).map(card).join('');
+  $('r-free').innerHTML=newest.filter(m=>m.free).map(card).join('');
+}
+const genres=[...new Set(MOVIES.flatMap(m=>m.g))];
+$('genres').innerHTML=genres.map(g=>`<button data-genre="${esc(g)}">${esc(g)}<span>${bn(MOVIES.filter(m=>m.g.includes(g)).length)}</span></button>`).join('');
+$('toplist').innerHTML=MOVIES.filter(m=>m.r).sort((a,b)=>b.r-a.r).slice(0,6).map((m,i)=>`<li><a href="#m-${esc(m.id)}"><i>${bn(i+1)}</i>${art(m)}<span><strong>${esc(m.t)}</strong><small>${esc(m.g.join(', '))}</small></span><b>★ ${bn(m.r.toFixed(1))}</b></a></li>`).join('');
+
+/* সার্চ ও ফিল্টার */
+const opts=(id,a)=>$(id).innerHTML='<option value="">সব</option>'+a.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+opts('f-lang',[...new Set(MOVIES.map(m=>m.lang))].map(x=>[x,x]));opts('f-genre',genres.map(x=>[x,x]));
+const dec=y=>y>=2020?y:y>=2000?'2000':'old';
+opts('f-year',[...new Set(newest.map(m=>dec(m.y)))].map(v=>[v,v==='2000'?'২০০০ থেকে ২০১৯':v==='old'?'২০০০-এর আগে':bn(v)]));
+const F=['f-lang','f-genre','f-year','f-sort'];
+function all(){
+  const q=$('q').value.trim().toLowerCase(),[l,g,y,s]=F.map(i=>$(i).value);
+  const r=MOVIES.filter(m=>(!q||[m.t,m.en,m.dir,...m.g].join(' ').toLowerCase().includes(q))&&(!l||m.lang===l)&&(!g||m.g.includes(g))&&(!y||String(dec(m.y))===y)&&(!$('f-free').checked||m.free));
+  r.sort({new:(a,b)=>b.y-a.y,old:(a,b)=>a.y-b.y,rate:(a,b)=>(b.r||0)-(a.r||0),name:(a,b)=>a.t.localeCompare(b.t,'bn')}[s]);
+  $('count').textContent=`${bn(r.length)}টি মুভি${q?` “${$('q').value.trim()}” খুঁজে`:''}`;
+  $('reset').hidden=!(q||l||g||y||$('f-free').checked);
+  $('all').innerHTML=r.map(card).join('')||empty('কোনো মুভি পাওয়া যায়নি','অন্য নামে খুঁজুন, বা ফিল্টার কমিয়ে দেখুন।');
+}
+const clear=()=>{F.slice(0,3).forEach(i=>$(i).value='');$('f-free').checked=false;$('q').value='';all()};
+F.concat('f-free').forEach(i=>$(i).addEventListener('change',all));$('reset').onclick=clear;
+const toAll=()=>{if(location.hash!=='#movies')location.hash='movies';all()};
+$('q').addEventListener('input',()=>{if($('q').value.trim())toAll();else all()});
+$('sform').addEventListener('submit',e=>{e.preventDefault();toAll();$('q').blur()});
+
+/* তালিকা ও মুভির পেজ */
+const list=()=>$('mine').innerHTML=MOVIES.filter(m=>saved.has(m.id)).map(card).join('')||empty('তালিকা এখনও খালি','মুভির পোস্টারের কোনার চিহ্নে চাপ দিলে এখানে জমা হবে।');
+function film(m){
+  const on=saved.has(m.id),st=mine[m.id]||0;
+  $('film').innerHTML=draw(m,800)+`<div class="in band"><div class="art">${art(m)}${m.free?'<span class="free">ফ্রি</span>':''}</div><div><h1>${esc(m.t)}</h1>
+  <p style="max-width:60ch;font-size:18px">${esc(m.d)}</p>
+  <dl><dt>সাল</dt><dd>${bn(m.y)}</dd><dt>সময়</dt><dd>${bn(m.min)} মিনিট</dd><dt>ভাষা</dt><dd>${esc(m.lang)}</dd><dt>ধরন</dt><dd>${esc(m.g.join(', '))}</dd><dt>পরিচালক</dt><dd>${esc(m.dir)}</dd>${m.r?`<dt>রেটিং</dt><dd>★ ${bn(m.r.toFixed(1))} / ১০ (নমুনা)</dd>`:''}</dl>
+  ${m.video?`<video controls playsinline src="${url(m.video)}"></video>`:''}
+  <div class="acts">${m.watch?`<a class="btn" href="${url(m.watch)}" target="_blank" rel="noopener">${m.watch.includes('archive.org')?'Internet Archive-এ খুঁজুন':'Blender Studio-তে দেখুন'}</a>`:''}${m.trailer?`<a class="btn alt" href="${url(m.trailer)}" target="_blank" rel="noopener">ট্রেলার</a>`:''}<button class="btn ${m.watch?'alt':''}" data-save="${esc(m.id)}" aria-pressed="${on}">${on?'তালিকা থেকে সরান':'তালিকায় রাখুন'}</button></div>
+  ${m.watch||m.video?'':'<p class="note">এটা নমুনা মুভি। আসল মুভির লিঙ্ক দিলে এখানে দেখার আর ট্রেলারের বাটন আসবে।</p>'}
+  <div class="stars" role="group" aria-label="আপনার রেটিং"><span style="margin-right:8px">আপনার রেটিং</span>${[1,2,3,4,5].map(i=>`<button data-star="${i}" class="${i<=st?'on':''}" aria-label="${bn(i)} তারা" aria-pressed="${i===st}">★</button>`).join('')}</div></div></div>`;
+  $('film').dataset.id=m.id;
+  $('same').innerHTML=MOVIES.filter(x=>x!==m).map(x=>[x,x.g.filter(g=>m.g.includes(g)).length*2+(x.lang===m.lang)]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>card(x[0])).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-save],[data-star],[data-genre],[data-clear]');if(!b)return;
+  const d=b.dataset;
+  if(d.save){saved.has(d.save)?saved.delete(d.save):saved.add(d.save);put('cg-list',[...saved]);
+    const on=saved.has(d.save);
+    document.querySelectorAll(`[data-save="${CSS.escape(d.save)}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);if(x.classList.contains('btn'))x.textContent=on?'তালিকা থেকে সরান':'তালিকায় রাখুন'});
+    if(!$('v-list').hidden)list();}
+  if(d.star){const id=$('film').dataset.id,n=+d.star;mine[id]=mine[id]===n?0:n;put('cg-stars',mine);
+    document.querySelectorAll('[data-star]').forEach(x=>{x.classList.toggle('on',+x.dataset.star<=mine[id]);x.setAttribute('aria-pressed',+x.dataset.star===mine[id])});}
+  if(d.genre){clear();$('f-genre').value=d.genre;toAll();}
+  if('clear' in d)clear();
+});
+
+/* পেজ বদল */
+function route(first){
+  let h=location.hash.slice(1)||'home';const m=h.startsWith('m-')&&by(h.slice(2));
+  if(m)h='film';else if(!['home','movies','list','about'].includes(h))h='home';
+  ['home','movies','list','about','film'].forEach(v=>$('v-'+v).hidden=v!==h);
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(h==='home')home();if(h==='movies')all();if(h==='list')list();if(m)film(m);
+  document.title=(m?m.t+' | ':'')+SITE.name;
+  if(first!==true){scrollTo(0,0);if(document.activeElement!==$('q'))$('top').focus({preventScroll:true})}
+}
+addEventListener('hashchange',route);route(true);
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:['q',...F].map(i=>$(i).value),c:$('f-free').checked}));
+hot?.ready?.(d=>{if(d?.v){['q',...F].forEach((i,n)=>$(i).value=d.v[n]);$('f-free').checked=d.c;all()}});
+}
+</script>
+</body>
+</html>
